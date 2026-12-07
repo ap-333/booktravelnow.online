@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { allRoutes, siteConfig } from "@/config/site";
+
+const priority: Record<string, number> = {
+  "/": 1,
+  "/bus-bookings/": 0.9,
+  "/how-it-works/": 0.7,
+  "/contact-us/": 0.7,
+  "/faq/": 0.7,
+  "/about-us/": 0.6,
+};
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return allRoutes.map((path) => ({
+    url: `${siteConfig.domain}${path}`,
+    changeFrequency: "monthly",
+    priority: priority[path] ?? 0.4,
+  }));
+}

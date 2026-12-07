@@ -1,0 +1,28 @@
+# CLAUDE.md: BookTravelNow.online
+
+Independent US bus-ticket booking site. Operator: TECH WORLD IT. Conversion = inbound calls to
+the booking desk. See `AGENTS.md` (Next.js 16 differs from older versions; consult
+`node_modules/next/dist/docs/` before using unfamiliar APIs).
+
+## Hard rules (business/legal)
+- Bus bookings only. No flights, hotels, trains.
+- Never imply affiliation with any bus operator. No operator names/logos/branding in copy,
+  metadata or illustrations.
+- Never fabricate: reviews, ratings, stats, years in business, addresses, emails, hours,
+  prices, supplier partnerships, availability, or booking/search functionality.
+- Calling ≠ booking. A click-to-call ≠ a completed booking.
+- Unconfirmed legal/business facts go in `LEGAL_REVIEW.md`, not on the site as facts.
+- No gradients. Palette/typography are defined in `src/app/globals.css`.
+
+## Architecture
+- `src/config/site.ts`: single source for brand, phone, nav, routes. **Never hardcode the phone number elsewhere.**
+- `src/components/CallButton.tsx` / `InlineCallLink.tsx`: all phone CTAs; fire analytics, never block `tel:`.
+- `src/lib/analytics.ts`: dataLayer events (consent-gated, no PII). `consent.ts` + `useConsent.ts`: consent state.
+- `src/lib/metadata.ts` / `schema.ts`: per-page metadata and JSON-LD (verified facts only).
+- `src/content/faq.ts`: FAQ data used by both UI and FAQPage schema.
+- Policy pages use `components/LegalPage.tsx`.
+- `trailingSlash: true`; internal links and canonicals end in `/`.
+- Tailwind v4 via `@tailwindcss/turbopack` rule in `next.config.ts`; keep it.
+
+## Commands
+`npm run dev` · `npm run lint` · `npx tsc --noEmit` · `npm run build` · `npm start`
