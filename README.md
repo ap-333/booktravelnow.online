@@ -33,7 +33,7 @@ src/components/     Header, Footer, CallButton, MobileCallBar, CookieConsent, FA
 src/config/site.ts  brand + phone + nav (single source of truth)
 src/lib/            analytics, consent, metadata, schema
 src/content/faq.ts  FAQ content
-public/             logo SVGs, OG image
+public/             logo SVGs, photos (images/photos), OG image
 LEGAL_REVIEW.md     business/legal items to resolve before launch
 ```
 
@@ -51,10 +51,29 @@ Any Node host (e.g., Vercel): set the env vars, run `npm run build`, serve with 
 `next.config.ts` sets HSTS and other security headers. Submit `/sitemap.xml` to Search Console.
 
 ## Imagery
-The hero and page art are original flat vector illustrations (`src/components/illustrations`),
-used because no licensed photography was supplied. To add photos, place licensed files in
-`public/images/`, render with `next/image` (width/height set, `priority` only for the hero),
-and keep alt text accurate. Do not hotlink.
+The site is photo-led, in a bus-travel magazine style. Photos live in `public/images/photos/`
+and are shown two ways:
+- **Full-bleed backgrounds** via `PhotoBackdrop` (next/image `fill`, flat navy overlay, decorative
+  `alt=""`): home hero, home About section, `CtaBand`, and `PageHero` (via its `image` prop).
+- **Framed figures** via `Photo` (rounded, cropped, with accurate alt text).
+
+Rules: no gradients, `priority` only for the hero, never hotlink, and no photo may show operator
+names, logos or branding. Record each file's source and license in
+`public/images/photos/CREDITS.md`. Several photos were supplied by the site owner and still need a
+recorded license and, for identifiable people, a model release (see `LEGAL_REVIEW.md`).
+
+## Logo and icons
+- Header/footer mark: check ticket with perforated stub (`LogoMark` in `src/components/Logo.tsx`,
+  `light` for dark backgrounds). Standalone SVGs are in `public/logo/` (`logo-mark.svg` is the
+  JSON-LD logo).
+- Favicon, `src/app/icon.svg` and `apple-icon.png`: notched circle badge with gold check.
+- `public/images/og-default.png` is a generated flat panel plus hero photo.
+
+## Call pop-up
+`CallPopup` (lazy-loads `CallPopupCard`) shows a bus-ticket styled call prompt once per session,
+15 seconds after load or when the visitor scrolls then pauses, whichever is first. It is skipped on
+the contact and policy pages, waits for the cookie banner to be answered, and tracks as
+`click_location: popup`. Timing constants are at the top of `CallPopup.tsx`.
 
 ## Before launch
 Complete every item in [`LEGAL_REVIEW.md`](./LEGAL_REVIEW.md) and have counsel review the policy pages.

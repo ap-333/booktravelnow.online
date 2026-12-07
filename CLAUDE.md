@@ -7,7 +7,7 @@ the booking desk. See `AGENTS.md` (Next.js 16 differs from older versions; consu
 ## Hard rules (business/legal)
 - Bus bookings only. No flights, hotels, trains.
 - Never imply affiliation with any bus operator. No operator names/logos/branding in copy,
-  metadata or illustrations.
+  metadata, photos or logos. Photos must show no operator names/branding.
 - Never fabricate: reviews, ratings, stats, years in business, addresses, emails, hours,
   prices, supplier partnerships, availability, or booking/search functionality.
 - Calling ≠ booking. A click-to-call ≠ a completed booking.
@@ -20,6 +20,12 @@ the booking desk. See `AGENTS.md` (Next.js 16 differs from older versions; consu
 - `src/lib/analytics.ts`: dataLayer events (consent-gated, no PII). `consent.ts` + `useConsent.ts`: consent state.
 - `src/lib/metadata.ts` / `schema.ts`: per-page metadata and JSON-LD (verified facts only).
 - `src/content/faq.ts`: FAQ data used by both UI and FAQPage schema.
+- Imagery is photography (`public/images/photos/`, credits in `CREDITS.md`): full-bleed via
+  `PhotoBackdrop` (flat navy overlay, `alt=""`), framed via `Photo`. No illustrations, no gradients.
+  Log every new photo's source/license in `CREDITS.md`.
+- Logo: `components/Logo.tsx` (`LogoMark`, `light` prop); favicon/apple icon are the circle badge.
+- `CallPopup.tsx` + lazy `CallPopupCard.tsx`: once-per-session ticket CTA (15s or scroll-pause);
+  uses `CallButton location="popup"`.
 - Policy pages use `components/LegalPage.tsx`.
 - `trailingSlash: true`; internal links and canonicals end in `/`.
 - Tailwind v4 via `@tailwindcss/turbopack` rule in `next.config.ts`; keep it.
