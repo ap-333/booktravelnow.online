@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { setConsent, resetConsent } from "@/lib/consent";
 import { useConsent } from "@/lib/useConsent";
-import { analyticsConfig } from "@/config/site";
+import { hasAnalytics } from "@/config/site";
 
 /**
  * Compact, non-blocking consent banner. Only rendered when a measurement ID is
@@ -13,7 +13,7 @@ import { analyticsConfig } from "@/config/site";
 export function CookieConsent() {
   const choice = useConsent();
 
-  if (!analyticsConfig.gtmId && !analyticsConfig.ga4Id) return null;
+  if (!hasAnalytics) return null;
   if (choice !== null) return null;
 
   return (
@@ -53,7 +53,7 @@ export function CookieConsent() {
 
 /** Footer link so visitors can change their mind later. */
 export function CookieSettingsButton({ className = "" }: { className?: string }) {
-  if (!analyticsConfig.gtmId && !analyticsConfig.ga4Id) return null;
+  if (!hasAnalytics) return null;
   return (
     <button type="button" onClick={resetConsent} className={className}>
       Cookie Preferences

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { analyticsConfig } from "@/config/site";
+import { hasAnalytics } from "@/config/site";
 import { useConsent } from "@/lib/useConsent";
 
 // The card is a separate chunk, fetched only when a trigger fires.
@@ -44,7 +44,7 @@ export function CallPopup() {
   const [closed, setClosed] = useState(false);
 
   const suppressed = SUPPRESSED.includes(pathname);
-  const bannerOpen = (!!analyticsConfig.gtmId || !!analyticsConfig.ga4Id) && consent === null;
+  const bannerOpen = hasAnalytics && consent === null;
 
   useEffect(() => {
     if (triggered || suppressed || wasDismissed()) return;

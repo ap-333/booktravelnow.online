@@ -72,4 +72,16 @@ export const allRoutes: string[] = [
 export const analyticsConfig = {
   gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "",
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
+  /** Google Ads tag (public ID). Override with NEXT_PUBLIC_GOOGLE_ADS_ID; set to "off" to disable. */
+  adsId:
+    (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18149583653") === "off"
+      ? ""
+      : (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18149583653"),
 } as const;
+
+/** True when any tag is configured, so the consent banner is needed. */
+export const hasAnalytics = !!(
+  analyticsConfig.gtmId ||
+  analyticsConfig.ga4Id ||
+  analyticsConfig.adsId
+);
