@@ -28,7 +28,9 @@ the booking desk. See `AGENTS.md` (Next.js 16 differs from older versions; consu
   uses `CallButton location="popup"`.
 - Policy pages use `components/LegalPage.tsx`.
 - `trailingSlash: true`; internal links and canonicals end in `/`.
+- Static export (`output: "export"`): no server features (no `headers()`, API routes, image optimizer);
+  security headers are in `public/_headers`. robots/sitemap routes need `dynamic = "force-static"`.
 - Tailwind v4 via `@tailwindcss/turbopack` rule in `next.config.ts`; keep it.
 
 ## Commands
-`npm run dev` · `npm run lint` · `npx tsc --noEmit` · `npm run build` · `npm start`
+`npm run dev` · `npm run lint` · `npx tsc --noEmit` · `npm run build` (static export to `out/`) · `npm start` (serves `out/`)

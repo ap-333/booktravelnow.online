@@ -1,20 +1,10 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-  },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
-];
-
+// Static export: every page is pre-rendered to plain HTML in `out/`.
+// Security headers can't be set here in export mode; see public/_headers.
 const nextConfig: NextConfig = {
+  output: "export",
+  images: { unoptimized: true },
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
@@ -25,9 +15,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 

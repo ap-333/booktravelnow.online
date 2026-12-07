@@ -15,7 +15,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run lint
 npx tsc --noEmit
-npm run build && npm start
+npm run build && npm start   # serves the static out/ folder
 ```
 
 ## Environment variables
@@ -45,10 +45,17 @@ Events pushed to `window.dataLayer` **only after consent**, with no personal dat
 Use `click_to_call` as a **call-intent** signal only. Track **completed bookings** separately
 through CRM / offline conversion import.
 
-## Deployment
-Any Node host (e.g., Vercel): set the env vars, run `npm run build`, serve with `npm start`
-(or deploy to Vercel). Point DNS for `booktravelnow.online` at the host and enable HTTPS;
-`next.config.ts` sets HSTS and other security headers. Submit `/sitemap.xml` to Search Console.
+## Deployment (static export)
+The site is a fully static export (`output: "export"` in `next.config.ts`): `npm run build` writes
+plain HTML/CSS/JS to `out/`, with no Node server needed. Host `out/` on any static host
+(Netlify, Cloudflare Pages, GitHub Pages, S3/CloudFront, nginx).
+
+- Build command `npm run build`, publish directory `out`. Preview locally with `npx serve out`.
+- Set `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA4_ID` at **build time** (they are baked into the HTML).
+- Security headers live in `public/_headers` (Netlify / Cloudflare Pages format). On other hosts,
+  replicate them in server config and enable HTTPS + HSTS.
+- Point DNS for `booktravelnow.online` at the host and submit `/sitemap.xml` to Search Console.
+- Static export means no image optimization (`images.unoptimized`), no `headers()`, no API routes.
 
 ## Imagery
 The site is photo-led, in a bus-travel magazine style. Photos live in `public/images/photos/`

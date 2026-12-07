@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { allRoutes, siteConfig } from "@/config/site";
 
+export const dynamic = "force-static";
+
 const priority: Record<string, number> = {
   "/": 1,
   "/bus-bookings/": 0.9,
