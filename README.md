@@ -67,10 +67,23 @@ and are shown two ways:
   `alt=""`): home hero, home About section, `CtaBand`, and `PageHero` (via its `image` prop).
 - **Framed figures** via `Photo` (rounded, cropped, with accurate alt text).
 
+Source originals live in `assets/photo-src/` (not shipped). The site serves pre-generated
+`-640/-1080/-1920` JPEG variants through `src/lib/imageLoader.ts` (static export has no image
+optimizer). To add a photo: drop the original in `assets/photo-src/`, generate the three variants
+into `public/images/photos/` (sharp, quality ~72, mozjpeg), and reference `/images/photos/name.jpg`.
+
 Rules: no gradients, `priority` only for the hero, never hotlink, and no photo may show operator
 names, logos or branding. Record each file's source and license in
 `public/images/photos/CREDITS.md`. Several photos were supplied by the site owner and still need a
 recorded license and, for identifiable people, a model release (see `LEGAL_REVIEW.md`).
+
+## SEO
+Per-page title, description, canonical, Open Graph and Twitter via `buildMetadata`
+(`src/lib/metadata.ts`). JSON-LD (`src/lib/schema.ts`): Organization, WebSite, per-page
+WebPage/AboutPage/ContactPage/FAQPage, BreadcrumbList, Service, FAQPage. Only verified facts: no
+address, hours, ratings or reviews. `sitemap.xml` (with `lastmod` per deploy), `robots.txt` and
+`manifest.webmanifest` are generated at build. Optional Search Console / Bing verification via
+`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
 
 ## Logo and icons
 - Header/footer mark: check ticket with perforated stub (`LogoMark` in `src/components/Logo.tsx`,

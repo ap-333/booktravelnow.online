@@ -79,3 +79,24 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+type PageType = "WebPage" | "AboutPage" | "ContactPage" | "FAQPage" | "CollectionPage";
+
+/** Page-level node tying each URL to the site and publisher. Verified facts only. */
+export function webPageSchema(
+  meta: { title: string; description: string; path: string },
+  type: PageType = "WebPage",
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": abs(`${meta.path}#webpage`),
+    url: abs(meta.path),
+    name: meta.title,
+    description: meta.description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": abs("/#website") },
+    about: { "@id": abs("/#organization") },
+    primaryImageOfPage: abs("/images/og-default.png"),
+  };
+}

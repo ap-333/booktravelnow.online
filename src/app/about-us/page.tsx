@@ -1,7 +1,7 @@
 import { Handshake, Headset, Receipt, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/Section";
@@ -9,12 +9,13 @@ import { FeatureCard } from "@/components/FeatureCard";
 import { Disclosure } from "@/components/Disclosure";
 import { CtaBand } from "@/components/CtaBand";
 
-export const metadata = buildMetadata({
+const meta = {
   title: "About Us | BookTravelNow",
   description:
     "BookTravelNow is an independent bus ticket booking service operated by TECH WORLD IT, offering personal booking assistance for intercity bus travel.",
   path: "/about-us/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const trail = [
   { name: "Home", path: "/" },
@@ -47,7 +48,7 @@ const approach = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(trail)} />
+      <JsonLd data={[webPageSchema(meta, "AboutPage"), breadcrumbSchema(trail)]} />
       <PageHero
         eyebrow="About us"
         title="Making Bus Ticket Bookings More Accessible."

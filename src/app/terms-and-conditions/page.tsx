@@ -6,7 +6,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata = buildMetadata({
   title: "Terms & Conditions | BookTravelNow",
   description:
-    "Terms for using BookTravelNow, an independent bus ticket booking assistance service operated by TECH WORLD IT.",
+    "Terms for using BookTravelNow, an independent bus ticket booking assistance service operated by TECH WORLD IT, including booking authorization, fees and operator conditions.",
   path: "/terms-and-conditions/",
 });
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
@@ -24,7 +24,7 @@ export function LegalPage({ title, description, path, intro, sections }: Props) 
   ];
   return (
     <>
-      <JsonLd data={breadcrumbSchema(trail)} />
+      <JsonLd data={[webPageSchema({ title, description, path }), breadcrumbSchema(trail)]} />
       <PageHero title={title} description={description} trail={trail}>
         <p className="mt-6 text-sm text-white/70">Last updated: {siteConfig.legalLastUpdated}</p>
       </PageHero>

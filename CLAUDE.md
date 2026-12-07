@@ -20,7 +20,8 @@ the booking desk. See `AGENTS.md` (Next.js 16 differs from older versions; consu
 - `src/lib/analytics.ts`: dataLayer events (consent-gated, no PII). `consent.ts` + `useConsent.ts`: consent state.
 - `src/lib/metadata.ts` / `schema.ts`: per-page metadata and JSON-LD (verified facts only).
 - `src/content/faq.ts`: FAQ data used by both UI and FAQPage schema.
-- Imagery is photography (`public/images/photos/`, credits in `CREDITS.md`): full-bleed via
+- Imagery is photography (originals in `assets/photo-src/`, shipped `-640/-1080/-1920` variants in
+  `public/images/photos/` via `src/lib/imageLoader.ts`; credits in `CREDITS.md`): full-bleed via
   `PhotoBackdrop` (flat navy overlay, `alt=""`), framed via `Photo`. No illustrations, no gradients.
   Log every new photo's source/license in `CREDITS.md`.
 - Logo: `components/Logo.tsx` (`LogoMark`, `light` prop); favicon/apple icon are the circle badge.

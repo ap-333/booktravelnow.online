@@ -15,7 +15,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
 import { homeFaqs } from "@/content/faq";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { Container, Section, SectionHeading } from "@/components/Section";
 import { CallButton } from "@/components/CallButton";
@@ -27,12 +27,13 @@ import { BookingSteps } from "@/components/BookingSteps";
 import { CtaBand } from "@/components/CtaBand";
 import { FAQAccordion } from "@/components/FAQAccordion";
 
-export const metadata = buildMetadata({
+const meta = {
   title: `${siteConfig.name} | Independent Bus Ticket Booking Assistance`,
   description:
     "Call BookTravelNow, an independent bus ticket booking service, to explore available one-way, round-trip and long-distance intercity bus ticket options.",
   path: "/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const services = [
   {
@@ -90,7 +91,7 @@ const trust = [
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={faqSchema(homeFaqs)} />
+      <JsonLd data={[webPageSchema(meta), faqSchema(homeFaqs)]} />
 
       {/* A. Hero: full-bleed cover photo with flat navy tint */}
       <section

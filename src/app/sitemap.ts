@@ -13,8 +13,10 @@ const priority: Record<string, number> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date(); // evaluated at build time, i.e. each deploy
   return allRoutes.map((path) => ({
     url: `${siteConfig.domain}${path}`,
+    lastModified,
     changeFrequency: "monthly",
     priority: priority[path] ?? 0.4,
   }));

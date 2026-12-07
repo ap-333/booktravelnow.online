@@ -1,19 +1,20 @@
 import { Building2, Globe, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { CallButton } from "@/components/CallButton";
 import { Disclosure } from "@/components/Disclosure";
 
-export const metadata = buildMetadata({
+const meta = {
   title: "Contact Us | BookTravelNow",
   description:
-    `Contact the BookTravelNow booking desk at ${siteConfig.phoneDisplay} for independent bus ticket booking assistance.`,
+    `Call the BookTravelNow booking desk at ${siteConfig.phoneDisplay} for independent bus ticket booking assistance. Telephone is the fastest way to reach us and the only way to book.`,
   path: "/contact-us/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const trail = [
   { name: "Home", path: "/" },
@@ -23,7 +24,7 @@ const trail = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(trail)} />
+      <JsonLd data={[webPageSchema(meta, "ContactPage"), breadcrumbSchema(trail)]} />
       <PageHero
         eyebrow="Contact us"
         title="Get in Touch with BookTravelNow."

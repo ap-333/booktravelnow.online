@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CheckCircle2, Repeat, Route, Ticket } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, busBookingServiceSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, busBookingServiceSchema, faqSchema, webPageSchema } from "@/lib/schema";
 import { busBookingFaqs } from "@/content/faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -15,12 +15,13 @@ import { BookingPageViewTracker } from "@/components/BookingPageViewTracker";
 import { CallButton } from "@/components/CallButton";
 import { Photo } from "@/components/Photo";
 
-export const metadata = buildMetadata({
-  title: "Bus Ticket Booking Assistance | BookTravelNow",
+const meta = {
+  title: "Bus Ticket Booking by Phone | BookTravelNow",
   description:
-    "Looking to book intercity bus tickets? Call BookTravelNow for independent booking assistance and available bus reservation options.",
+    "Looking to book intercity bus tickets? Call BookTravelNow for independent help with one-way, round-trip and long-distance bus tickets. Availability and pricing confirmed on the call.",
   path: "/bus-bookings/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const trail = [
   { name: "Home", path: "/" },
@@ -96,6 +97,7 @@ export default function BusBookingsPage() {
     <>
       <JsonLd
         data={[
+          webPageSchema(meta),
           breadcrumbSchema(trail),
           busBookingServiceSchema(),
           faqSchema(busBookingFaqs),

@@ -6,7 +6,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata = buildMetadata({
   title: "Cancellation Policy | BookTravelNow",
   description:
-    "How cancellations work for bus tickets booked through BookTravelNow, including operator restrictions and the difference between ticket cancellation and booking service cancellation.",
+    "How cancellations work for bus tickets booked through BookTravelNow, including operator restrictions and ticket versus service cancellation.",
   path: "/cancellation-policy/",
 });
 

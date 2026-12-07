@@ -1,18 +1,19 @@
 import { AlertTriangle } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { CtaBand } from "@/components/CtaBand";
 import { siteConfig } from "@/config/site";
 
-export const metadata = buildMetadata({
+const meta = {
   title: "How Bus Ticket Booking Works | BookTravelNow",
   description:
     "See how BookTravelNow's independent booking desk works: call, share your trip, review pricing, authorize, and receive confirmation after successful processing.",
   path: "/how-it-works/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const trail = [
   { name: "Home", path: "/" },
@@ -53,7 +54,7 @@ const steps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(trail)} />
+      <JsonLd data={[webPageSchema(meta), breadcrumbSchema(trail)]} />
       <PageHero
         eyebrow="How it works"
         title="How Booking Through BookTravelNow Works."

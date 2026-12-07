@@ -1,5 +1,5 @@
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/schema";
 import { faqGroups } from "@/content/faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -7,12 +7,13 @@ import { Section } from "@/components/Section";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CtaBand } from "@/components/CtaBand";
 
-export const metadata = buildMetadata({
+const meta = {
   title: "Bus Booking FAQ | BookTravelNow",
   description:
     "Answers about booking bus tickets with BookTravelNow: availability, charges, confirmation, changes, cancellations, refunds and independent agency status.",
   path: "/faq/",
-});
+};
+export const metadata = buildMetadata(meta);
 
 const trail = [
   { name: "Home", path: "/" },
@@ -23,7 +24,7 @@ export default function FaqPage() {
   const all = faqGroups.flatMap((g) => g.items);
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(trail), faqSchema(all)]} />
+      <JsonLd data={[webPageSchema(meta, "FAQPage"), breadcrumbSchema(trail), faqSchema(all)]} />
       <PageHero
         eyebrow="FAQ"
         title="Frequently Asked Questions."
