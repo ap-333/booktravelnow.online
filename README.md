@@ -51,6 +51,9 @@ plain HTML/CSS/JS to `out/`, with no Node server needed. Host `out/` on any stat
 (Netlify, Cloudflare Pages, GitHub Pages, S3/CloudFront, nginx).
 
 - Build command `npm run build`, publish directory `out`. Preview locally with `npx serve out`.
+- GitHub Pages (current live host): Settings > Pages > Source = **GitHub Actions**. Every push to
+  `main` runs `.github/workflows/deploy.yml` (lint, type check, build, deploy `out/`). Custom domain
+  `booktravelnow.online` is set in Pages settings; add a `www` CNAME record to `ap-333.github.io`.
 - Set `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA4_ID` at **build time** (they are baked into the HTML).
 - Security headers live in `public/_headers` (Netlify / Cloudflare Pages format). On other hosts,
   replicate them in server config and enable HTTPS + HSTS.
