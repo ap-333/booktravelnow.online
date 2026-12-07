@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3b9253e5at7_v.js"
+4:"/_next/static/chunks/2x2-it86wa8wx.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[20807,["$3","$4"],"CallButton"]
+c:I[22016,["$3","$4"],""]
+d:I[97367,["$3","$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3","$4"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3","$4"],"$13"]
+15:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"mx-auto w-full px-5 sm:px-8 max-w-6xl py-24 text-center","children":[["$","p",null,{"className":"text-xs font-bold uppercase tracking-[0.14em] text-brand","children":"Error 404"}],["$","h1",null,{"className":"mt-3 font-heading text-4xl font-extrabold text-navy","children":"We couldn't find that page."}],["$","p",null,{"className":"mx-auto mt-4 max-w-md text-lg text-ink/80","children":"The page may have moved. You can head back home or call our booking desk."}],["$","div",null,{"className":"mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row","children":[["$","$Lb",null,{"location":"inline","size":"lg"}],["$","$Lc",null,{"href":"/","className":"inline-flex min-h-12 items-center rounded-lg border-2 border-navy px-6 text-sm font-semibold uppercase tracking-wide text-navy hover:bg-navy hover:text-white","children":"Back to home"}]]}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#10243B"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page Not Found | BookTravelNow | BookTravelNow"}],["$","meta","1",{"name":"description","content":"BookTravelNow is an independent bus ticket booking service operated by TECH WORLD IT. Call our booking desk for help exploring available intercity bus ticket options."}],["$","meta","2",{"name":"application-name","content":"BookTravelNow"}],["$","meta","3",{"name":"author","content":"TECH WORLD IT"}],["$","meta","4",{"name":"creator","content":"TECH WORLD IT"}],["$","meta","5",{"name":"robots","content":"noindex, follow"}],["$","link","6",{"rel":"canonical","href":"https://booktravelnow.online/"}],["$","meta","7",{"name":"format-detection","content":"telephone=no"}],["$","meta","8",{"property":"og:title","content":"BookTravelNow | Independent Bus Ticket Booking"}],["$","meta","9",{"property":"og:description","content":"BookTravelNow is an independent bus ticket booking service operated by TECH WORLD IT. Call our booking desk for help exploring available intercity bus ticket options."}],["$","meta","10",{"property":"og:url","content":"https://booktravelnow.online/"}],["$","meta","11",{"property":"og:site_name","content":"BookTravelNow"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://booktravelnow.online/images/og-default.png"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"BookTravelNow: Your Trip. Booked Right."}],["$","meta","17",{"property":"og:type","content":"website"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"BookTravelNow | Independent Bus Ticket Booking"}],["$","meta","20",{"name":"twitter:description","content":"BookTravelNow is an independent bus ticket booking service operated by TECH WORLD IT. Call our booking desk for help exploring available intercity bus ticket options."}],["$","meta","21",{"name":"twitter:image","content":"https://booktravelnow.online/images/og-default.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vi-vfu191aug.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/icon.svg?icon.1io0_n4c24dmw.svg","sizes":"any","type":"image/svg+xml"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.02s0xrdku5yv3.png","sizes":"180x180","type":"image/png"}],["$","$L15","25",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"9AB1EXU4Btb8P4LOjikfQ"}
+f:null
+17:true
+9:300
+9:C
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"

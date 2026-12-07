@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://booktravelnow.online
+Sitemap: https://booktravelnow.online/sitemap.xml
