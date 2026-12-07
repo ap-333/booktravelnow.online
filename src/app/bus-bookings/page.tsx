@@ -18,7 +18,7 @@ import { Photo } from "@/components/Photo";
 const meta = {
   title: "Bus Ticket Booking by Phone | BookTravelNow",
   description:
-    "Looking to book intercity bus tickets? Call BookTravelNow for independent help with one-way, round-trip and long-distance bus tickets. Availability and pricing confirmed on the call.",
+    "Looking to book intercity bus tickets? Call BookTravelNow for independent help with one-way, round-trip and long-distance bus tickets. Fares confirmed on the call.",
   path: "/bus-bookings/",
 };
 export const metadata = buildMetadata(meta);
